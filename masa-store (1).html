@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ماسة للأراكيل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #0d1423;
+    --navy2:  #131d35;
+    --navy3:  #1a2644;
+    --cyan:   #22d3ee;
+    --cyan2:  #06b6d4;
+    --gold:   #f0b429;
+    --gold2:  #d4930a;
+    --text:   #e2e8f0;
+    --muted:  #94a3b8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(90deg,
+      transparent 0px, transparent 27px,
+      rgba(255,255,255,0.03) 27px, rgba(255,255,255,0.03) 28px);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: relative; z-index: 10;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 50px 20px 36px; text-align: center;
+    border-bottom: 1px solid rgba(34,211,238,0.12);
+    background: linear-gradient(180deg, rgba(13,20,35,0.98) 0%, transparent 100%);
+  }
+  .logo-wrap {
+    position: relative; width: 140px; height: 140px; margin-bottom: 20px;
+  }
+  .logo-wrap::before {
+    content: ''; position: absolute; inset: -6px; border-radius: 50%;
+    background: conic-gradient(var(--gold), var(--cyan), var(--gold2), var(--cyan2), var(--gold));
+    animation: spin 8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .logo-wrap img {
+    position: relative; width: 100%; height: 100%;
+    border-radius: 50%; object-fit: cover; border: 4px solid var(--navy);
+  }
+  header h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900;
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan2) 50%, var(--gold) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 6px;
+  }
+  header p { color: var(--muted); font-size: 1rem; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: center; gap: 8px;
+    padding: 12px 20px;
+    background: rgba(13,20,35,0.92); backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(34,211,238,0.1);
+  }
+  nav button {
+    background: transparent; border: 1px solid rgba(34,211,238,0.2);
+    color: var(--text); font-family: 'Tajawal', sans-serif;
+    font-size: 0.9rem; padding: 7px 18px; border-radius: 30px;
+    cursor: pointer; transition: all 0.25s;
+  }
+  nav button:hover, nav button.active {
+    background: var(--cyan); border-color: var(--cyan);
+    color: var(--navy); font-weight: 700;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative; z-index: 1;
+    padding: 40px 20px; max-width: 1100px; margin: 0 auto;
+  }
+  .section-title {
+    font-size: 1.5rem; font-weight: 800; color: var(--gold);
+    margin-bottom: 28px; display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 2px;
+    background: linear-gradient(90deg, var(--gold2) 0%, transparent 100%);
+    opacity: 0.4;
+  }
+
+  /* PRODUCT GRID */
+  #products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--navy2); border: 1px solid rgba(34,211,238,0.1);
+    border-radius: 16px; overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    animation: fadeUp 0.45s ease both;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(34,211,238,0.35);
+    box-shadow: 0 16px 40px rgba(34,211,238,0.1);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card-img {
+    width: 100%; aspect-ratio: 1; object-fit: cover;
+    display: block; background: var(--navy3);
+  }
+  .card-img-placeholder {
+    width: 100%; aspect-ratio: 1; background: var(--navy3);
+    display: flex; align-items: center; justify-content: center; font-size: 3rem;
+  }
+  .card-body { padding: 14px; }
+  .card-name { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .card-price { font-size: 1.15rem; font-weight: 900; color: var(--gold); margin-bottom: 12px; }
+  .card-actions { display: flex; gap: 8px; }
+  .btn {
+    flex: 1; padding: 9px 0; border: none; border-radius: 8px;
+    font-family: 'Tajawal', sans-serif; font-size: 0.88rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-order { background: linear-gradient(135deg, var(--cyan2), var(--cyan)); color: var(--navy); }
+  .btn-order:hover { filter: brightness(1.1); transform: scale(1.03); }
+  .btn-delete { background: rgba(239,68,68,0.12); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+  .btn-delete:hover { background: #ef4444; color: #fff; }
+  .empty {
+    grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--muted);
+  }
+  .empty .icon { font-size: 3rem; margin-bottom: 12px; }
+
+  /* PANEL */
+  .panel {
+    background: var(--navy2); border: 1px solid rgba(34,211,238,0.15);
+    border-radius: 20px; padding: 32px; max-width: 420px; margin: 0 auto;
+  }
+  .panel h2 { color: var(--cyan); font-size: 1.4rem; font-weight: 800; margin-bottom: 20px; text-align: center; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
+  .field input {
+    width: 100%; padding: 11px 16px;
+    background: var(--navy3); border: 1px solid rgba(34,211,238,0.15);
+    border-radius: 10px; color: var(--text);
+    font-family: 'Tajawal', sans-serif; font-size: 0.95rem;
+    transition: border-color 0.2s; outline: none;
+  }
+  .field input:focus { border-color: var(--cyan); }
+  .btn-full {
+    width: 100%; padding: 13px; border: none; border-radius: 10px;
+    background: linear-gradient(135deg, var(--cyan2), var(--cyan));
+    color: var(--navy); font-family: 'Tajawal', sans-serif;
+    font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 6px;
+    transition: filter 0.2s;
+  }
+  .btn-full:hover { filter: brightness(1.1); }
+  .err-msg {
+    margin-top: 12px; padding: 10px 14px;
+    background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.25);
+    border-radius: 8px; color: #ef4444; font-size: 0.88rem; text-align: center;
+    display: none;
+  }
+
+  /* USER BAR */
+  #user-bar {
+    display: none; align-items: center; justify-content: space-between;
+    background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.2);
+    border-radius: 12px; padding: 12px 18px; margin-bottom: 24px;
+  }
+  #user-bar span { font-size: 0.92rem; color: var(--cyan); font-weight: 700; }
+  #user-bar button {
+    background: transparent; border: 1px solid rgba(239,68,68,0.4);
+    color: #ef4444; font-family: 'Tajawal', sans-serif;
+    padding: 6px 14px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s;
+  }
+  #user-bar button:hover { background: rgba(239,68,68,0.15); }
+
+  /* ADMIN PANEL */
+  #admin-panel {
+    background: var(--navy2); border: 1px solid rgba(240,180,41,0.2);
+    border-radius: 20px; padding: 28px; margin-top: 20px; display: none;
+  }
+  #admin-panel h2 { color: var(--gold); font-size: 1.3rem; font-weight: 800; margin-bottom: 20px; }
+  .upload-preview {
+    width: 100%; max-height: 180px; object-fit: cover;
+    border-radius: 10px; margin-top: 10px; display: none;
+  }
+  #change-pass-panel {
+    display: none; background: var(--navy3);
+    border: 1px solid rgba(240,180,41,0.1); border-radius: 12px;
+    padding: 20px; margin-top: 16px;
+  }
+  #change-pass-panel h3 { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+  .link-btn {
+    background: transparent; border: 1px solid rgba(240,180,41,0.3);
+    color: var(--gold); font-family: 'Tajawal', sans-serif;
+    padding: 8px 18px; border-radius: 8px; cursor: pointer;
+    font-size: 0.88rem; margin-top: 16px; transition: all 0.2s;
+  }
+  .link-btn:hover { background: rgba(240,180,41,0.1); }
+
+  /* WHATSAPP */
+  .whatsapp-btn {
+    position: fixed; bottom: 24px; left: 24px; z-index: 200;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #25D366; display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 1.6rem;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+    transition: transform 0.25s; animation: pulse-wa 2.5s infinite;
+  }
+  .whatsapp-btn:hover { transform: scale(1.12); }
+  @keyframes pulse-wa {
+    0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+    50%      { box-shadow: 0 6px 36px rgba(37,211,102,0.75), 0 0 0 8px rgba(37,211,102,0.1); }
+  }
+
+  /* TOAST */
+  #toast {
+    position: fixed; bottom: 30px; right: 20px; z-index: 300;
+    background: var(--navy3); border: 1px solid rgba(34,211,238,0.25);
+    color: var(--text); padding: 12px 22px; border-radius: 12px;
+    font-size: 0.9rem; font-weight: 600;
+    opacity: 0; transform: translateY(20px);
+    transition: all 0.35s; pointer-events: none;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+
+  footer {
+    position: relative; z-index: 1; text-align: center;
+    padding: 28px 20px; border-top: 1px solid rgba(255,255,255,0.05);
+    color: var(--muted); font-size: 0.85rem;
+  }
+  footer span { color: var(--gold); }
+
+  @media (max-width: 500px) {
+    header h1 { font-size: 1.7rem; }
+    nav button { font-size: 0.8rem; padding: 6px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <img src="FB_IMG_1777920142209.jpg" alt="ماسة"
+         onerror="this.style.display='none'">
+  </div>
+  <h1>ماسة للأراكيل</h1>
+  <p>أفضل الأراكيل والمعسل بأسعار لا تُقاوم</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('shop')">🛍️ المنتجات</button>
+  <button onclick="showTab('account')">👤 الحساب</button>
+</nav>
+
+<!-- SHOP -->
+<section id="tab-shop">
+  <div class="section-title">منتجاتنا المميزة 💎</div>
+  <div id="products-grid"></div>
+</section>
+
+<!-- ACCOUNT -->
+<section id="tab-account" style="display:none">
+
+  <div id="user-bar">
+    <span>🔑 مدير النظام — أهلاً بك</span>
+    <button onclick="doLogout()">تسجيل خروج</button>
+  </div>
+
+  <div class="panel" id="login-panel">
+    <h2>🔐 دخول المدير</h2>
+    <div class="field">
+      <label>كلمة المرور</label>
+      <input type="password" id="pass-input" placeholder="••••••••"
+             onkeydown="if(event.key==='Enter') doLogin()">
+    </div>
+    <button class="btn-full" onclick="doLogin()">دخول</button>
+    <div class="err-msg" id="err-msg">❌ كلمة المرور غير صحيحة</div>
+  </div>
+
+  <div id="admin-panel">
+    <h2>🛠️ لوحة التحكم — إضافة منتج</h2>
+    <div class="field">
+      <label>اسم المنتج</label>
+      <input type="text" id="prod-name" placeholder="مثال: أركيلة كلاود">
+    </div>
+    <div class="field">
+      <label>السعر (دينار)</label>
+      <input type="number" id="prod-price" placeholder="25000">
+    </div>
+    <div class="field">
+      <label>صورة المنتج (اختياري)</label>
+      <input type="file" id="prod-file" accept="image/*" onchange="previewImg(this)">
+      <img id="upload-preview" class="upload-preview" alt="معاينة">
+    </div>
+    <button class="btn-full" onclick="addProduct()">➕ إضافة المنتج</button>
+
+    <button class="link-btn" onclick="toggleChangePass()">🔑 تغيير كلمة المرور</button>
+    <div id="change-pass-panel">
+      <h3>تغيير كلمة المرور</h3>
+      <div class="field">
+        <label>كلمة المرور الجديدة</label>
+        <input type="password" id="new-pass" placeholder="أدخل كلمة مرور جديدة">
+      </div>
+      <div class="field">
+        <label>تأكيد كلمة المرور</label>
+        <input type="password" id="confirm-pass" placeholder="كرر كلمة المرور">
+      </div>
+      <button class="btn-full" style="margin-top:0" onclick="changePassword()">حفظ</button>
+    </div>
+  </div>
+
+</section>
+
+<a class="whatsapp-btn" href="https://wa.me/9647717272940" target="_blank">💬</a>
+<div id="toast"></div>
+
+<footer>
+  <p>جميع الحقوق محفوظة &copy; 2025 — <span>ماسة للأراكيل</span></p>
+</footer>
+
+<script>
+// ───────────────────────────────────────────────
+//  كلمة المرور الافتراضية:  masa2025
+//  يمكن تغييرها من لوحة التحكم
+// ───────────────────────────────────────────────
+const WHATSAPP    = "9647717272940";
+const DEFAULT_PWD = "masa2025";
+
+let isAdmin  = false;
+let products = JSON.parse(localStorage.getItem('masa_products') || '[]');
+
+const save = () => localStorage.setItem('masa_products', JSON.stringify(products));
+const getPwd = () => localStorage.getItem('masa_admin_pass') || DEFAULT_PWD;
+
+// Toast
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+// Tabs
+function showTab(tab) {
+  document.getElementById('tab-shop').style.display    = tab==='shop' ? '' : 'none';
+  document.getElementById('tab-account').style.display = tab==='account' ? '' : 'none';
+  document.querySelectorAll('nav button').forEach((b,i) =>
+    b.classList.toggle('active', (tab==='shop'&&i===0)||(tab==='account'&&i===1))
+  );
+}
+
+// Login / Logout
+function doLogin() {
+  if (document.getElementById('pass-input').value === getPwd()) {
+    isAdmin = true;
+    document.getElementById('login-panel').style.display = 'none';
+    document.getElementById('admin-panel').style.display = 'block';
+    document.getElementById('user-bar').style.display    = 'flex';
+    document.getElementById('pass-input').value = '';
+    document.getElementById('err-msg').style.display = 'none';
+    renderProducts();
+    toast('✅ أهلاً بك يا مدير النظام!');
+  } else {
+    const e = document.getElementById('err-msg');
+    e.style.display = 'block';
+    setTimeout(() => e.style.display='none', 3000);
+  }
+}
+
+function doLogout() {
+  isAdmin = false;
+  document.getElementById('login-panel').style.display = '';
+  document.getElementById('admin-panel').style.display = 'none';
+  document.getElementById('user-bar').style.display    = 'none';
+  renderProducts();
+  toast('تم تسجيل الخروج');
+}
+
+function toggleChangePass() {
+  const p = document.getElementById('change-pass-panel');
+  p.style.display = p.style.display === 'block' ? 'none' : 'block';
+}
+
+function changePassword() {
+  const np = document.getElementById('new-pass').value;
+  const cp = document.getElementById('confirm-pass').value;
+  if (np.length < 4) { toast('⚠️ كلمة المرور قصيرة جداً'); return; }
+  if (np !== cp)     { toast('❌ كلمتا المرور غير متطابقتين'); return; }
+  localStorage.setItem('masa_admin_pass', np);
+  document.getElementById('new-pass').value    = '';
+  document.getElementById('confirm-pass').value = '';
+  document.getElementById('change-pass-panel').style.display = 'none';
+  toast('✅ تم تغيير كلمة المرور');
+}
+
+// Render
+function renderProducts() {
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = '';
+  if (!products.length) {
+    grid.innerHTML = `<div class="empty"><div class="icon">💨</div><p>لا توجد منتجات بعد</p></div>`;
+    return;
+  }
+  products.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.animationDelay = (i * 0.06) + 's';
+    card.innerHTML = `
+      ${p.img
+        ? `<img class="card-img" src="${p.img}" alt="${p.name}" loading="lazy">`
+        : `<div class="card-img-placeholder">💎</div>`}
+      <div class="card-body">
+        <div class="card-name">${p.name}</div>
+        <div class="card-price">${Number(p.price).toLocaleString('ar-IQ')} دينار</div>
+        <div class="card-actions">
+          <button class="btn btn-order" onclick="orderProduct(${i})">🛒 اطلب الآن</button>
+          ${isAdmin ? `<button class="btn btn-delete" onclick="deleteProduct(${i})">🗑️</button>` : ''}
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+// Add
+function previewImg(input) {
+  if (!input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const p = document.getElementById('upload-preview');
+    p.src = e.target.result; p.style.display = 'block';
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function addProduct() {
+  const name  = document.getElementById('prod-name').value.trim();
+  const price = document.getElementById('prod-price').value.trim();
+  const file  = document.getElementById('prod-file').files[0];
+  if (!name || !price) { toast('⚠️ أدخل اسم المنتج والسعر'); return; }
+
+  const finish = img => {
+    products.unshift({ name, price: Number(price), img: img||'' });
+    save(); renderProducts();
+    document.getElementById('prod-name').value = '';
+    document.getElementById('prod-price').value = '';
+    document.getElementById('prod-file').value = '';
+    document.getElementById('upload-preview').style.display = 'none';
+    toast('✅ تمت إضافة المنتج!');
+  };
+
+  if (file) {
+    const r = new FileReader();
+    r.onload = e => finish(e.target.result);
+    r.readAsDataURL(file);
+  } else {
+    finish('');
+  }
+}
+
+// Delete
+function deleteProduct(i) {
+  if (!confirm('حذف هذا المنتج؟')) return;
+  products.splice(i, 1);
+  save(); renderProducts();
+  toast('🗑️ تم الحذف');
+}
+
+// Order
+function orderProduct(i) {
+  const p = products[i];
+  const t = encodeURIComponent(
+    `مرحباً ماسة للأراكيل 👋\n\nأريد طلب:\n🛍️ ${p.name}\n💰 ${Number(p.price).toLocaleString('ar-IQ')} دينار\n\nالاسم: \nرقم الهاتف: \nالعنوان: \nأقرب نقطة دالة: `
+  );
+  window.open(`https://wa.me/${WHATSAPP}?text=${t}`, '_blank');
+}
+
+renderProducts();
+</script>
+</body>
+</html>
